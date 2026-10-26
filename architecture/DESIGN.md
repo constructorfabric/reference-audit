@@ -500,6 +500,16 @@ This realizes the PRD public interface `cpt-referenceaudit-interface-parse-repor
 | `CALL` | `run_audit(tex_path, bib_path, ...)` | Full networked audit returning an `AuditReport` with verdicts. | unstable |
 | `CLI` | `reference-audit audit` | Run the audit from the command line on `refs.bib`, `main.tex refs.bib` or `paper.pdf` (`--no-network`, `--no-llm`, `--fresh`, `--fail-on`, ...). | unstable |
 
+**Optional Constructor Studio kit.** The repository root is also a Studio kit source
+(`.cf-studio-kit.toml`). This realizes the PRD interface `cpt-referenceaudit-interface-studio-kit`.
+Its only resource is the public skill `cf-reference-audit` (`kit/skills/reference-audit/SKILL.md`).
+The skill drives the CLI above through its JSON report (`--format json` on stdout, with logs on
+stderr) and adds no code path of its own. It therefore cannot change a verdict, and
+`pipeline_version` is unaffected. The kit sits outside `src/reference_audit`. The wheel excludes it
+and nothing at runtime reads it, so the package keeps working without Studio. Implemented, not
+`@cpt`-traced (non-Python resources). `tests/test_studio_kit.py` keeps the skill consistent with the
+CLI options and the report models.
+
 ### 3.4 Internal Dependencies
 
 | Dependency Module | Interface Used | Purpose |

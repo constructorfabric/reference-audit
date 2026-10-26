@@ -133,6 +133,20 @@ says that alignment was not checked. `--format json` carries every finding under
 `alignment_findings`, with its evidence quote and confidence. See
 [Citation alignment](docs/usage.md#citation-alignment---check-citations) for details.
 
+## Using it from an AI coding assistant
+
+In a [Constructor Studio](https://github.com/constructorfabric/studio) project, you can optionally
+install `reference-audit` as a kit. The kit gives your assistant a skill for running the audit and
+reading its report:
+
+```bash
+cfs kit install constructorfabric/reference-audit
+cfs generate-agents
+```
+
+The kit doesn't change the package, and the tool works without Studio. It is included from release
+`v1.1`; see [Constructor Studio kit](docs/studio-kit.md) for details and how to pin a version.
+
 ## Documentation
 
 - [How it works](docs/how-it-works.md): the identification funnel, the sources, books, web pages,
@@ -150,6 +164,8 @@ says that alignment was not checked. `--format json` carries every finding under
 - [Development](docs/development.md): tests, the PDF extraction oracle, benchmarking, and the project
   layout.
 - [HALLMARK benchmark](benchmarks/README.md): verdict accuracy on a citation-hallucination benchmark.
+- [Constructor Studio kit](docs/studio-kit.md): the optional kit that adds a `reference-audit` skill
+  to an AI assistant in a Studio project.
 - [Constructor Fabric](docs/constructor-fabric.md): how the project is specified, traced, and
   validated with `cfs`.
 - [Product specification](architecture/SPEC.md) and the governed design artifacts in

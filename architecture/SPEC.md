@@ -140,6 +140,10 @@ When that evidence is unavailable, retain the identified work and report the ven
    their own `.bib`, which makes that `.bib` ground truth, and against hand-transcribed third-party
    PDFs. A PDF that embeds the BibTeX records of its cited works (the AI4X template's) is read from
    them instead.
+8. For AI agents (goal 3), the repository is optionally also a Constructor Studio kit
+   (`.cf-studio-kit.toml`) with a skill that runs the CLI and reads its JSON report. It is strictly
+   additive: the Python package neither contains nor reads it, and standalone use needs no Studio. See
+   [Constructor Studio kit](../docs/studio-kit.md). Not `@cpt`-traced (non-Python resources).
 
 ## Traceability
 

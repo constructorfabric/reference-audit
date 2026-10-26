@@ -1,0 +1,19 @@
+manifest_version = "1.0"
+
+# Optional Constructor Studio kit: lets an AI agent in a Studio project audit references with the
+# reference-audit CLI. The Python package neither ships nor reads this file; see docs/studio-kit.md.
+# Install into a Studio project with `cfs kit install constructorfabric/reference-audit`.
+
+[[kits]]
+slug = "reference-audit"
+name = "Reference Audit"
+version = "1.1.0"
+
+[[kits.resources]]
+id = "reference-audit"
+kind = "skill"
+source = "kit/skills/reference-audit/SKILL.md"
+install_path = "skills/reference-audit/SKILL.md"
+type = "file"
+public = true
+description = "Audit a paper's references with the reference-audit CLI and report hallucinated or unverifiable ones"

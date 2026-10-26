@@ -113,7 +113,7 @@ editions against Open Library, backfills missing DOIs/ISBNs, and reports the can
 
 **ID**: `cpt-referenceaudit-actor-ai-agent`
 
-**Role**: An automated agent that writes papers and calls Reference Audit to verify the references it has produced are real before committing them.
+**Role**: An automated agent that writes papers and calls Reference Audit to verify the references it has produced are real before committing them. In a Constructor Studio project it can be given the optional `cf-reference-audit` skill (`cpt-referenceaudit-interface-studio-kit`), which tells it how to run the CLI and report the result.
 
 #### Bibliographic Database
 
@@ -153,6 +153,7 @@ editions against Open Library, backfills missing DOIs/ISBNs, and reports the can
 - Flagging deterministic metadata issues visible from the `.bib` alone.
 - Identifying artifacts against databases, the four-way verdict, hallucination screening, URL-only web verification, book/edition resolution, best-version selection, and canonical field output.
 - Citation-alignment checking: comparing each citing context against the cited work's abstract (advisory; implemented, not yet @cpt-traced).
+- An optional Constructor Studio kit that gives an AI coding assistant a skill for running the CLI and reading its report (implemented as kit files outside the governed Python codebase, so not @cpt-traced).
 
 ### 4.2 Out of Scope
 
@@ -388,6 +389,18 @@ Define the public API surface and integration contracts provided by this library
 **Description**: Given a `.tex` path (optional) and a `.bib` path, returns a structured `AuditReport` with per-entry identifiers, issues, and bookkeeping. The full networked audit is exposed by the companion `reference_audit.pipeline.run_audit(...)` (and the async `AuditPipeline.run(...)`), which returns the same `AuditReport` enriched with verdicts, candidates, and field findings.
 
 **Breaking Change Policy**: Pre-1.0; signatures may change between releases.
+
+#### Constructor Studio agent skill
+
+- [ ] `p3` - **ID**: `cpt-referenceaudit-interface-studio-kit`
+
+**Type**: Constructor Studio kit (`.cf-studio-kit.toml` at the repository root) with one public skill, `cf-reference-audit` (`kit/skills/reference-audit/SKILL.md`).
+
+**Stability**: unstable
+
+**Description**: Optional. Installed into a Studio project with `cfs kit install constructorfabric/reference-audit`, it tells the project's AI assistant (`cpt-referenceaudit-actor-ai-agent`) how to run `reference-audit audit --format json`, how to read each verdict, and what to report. An unresolved entry is reported as unable to verify, never as a pass or a hallucination. Bibliography edits use only values the report supplies. The kit does not change the Python package: the wheel does not contain it and the CLI does not read it, so standalone use needs no Studio. Implemented; not `@cpt`-traced, because the kit is Markdown/TOML outside the governed `src/reference_audit` codebase. `tests/test_studio_kit.py` checks that the kit version equals the package version and that the skill names only real CLI options and report fields.
+
+**Breaking Change Policy**: The kit version equals the package version. Renaming a CLI option or a JSON report field the skill names requires updating the skill in the same change.
 
 ### 7.2 External Integration Contracts
 

@@ -132,6 +132,8 @@ src/reference_audit/
   models.py    # pydantic domain models
   inputs.py    # CLI input shapes: .bib, .tex + .bib, .pdf, or structured Word .docx
   cli.py       # command-line entry point (Typer)
+.cf-studio-kit.toml # the optional Constructor Studio kit manifest (docs/studio-kit.md); not packaged
+kit/skills/    # the kit's agent skill (SKILL.md), which drives the CLI
 .github/workflows/ # tests.yml = the offline test suite on push/PR; python-publish.yml = PyPI release
 architecture/  # governed specification & design (SPEC, PRD, DESIGN, DECOMPOSITION, features)
 docs/          # the user and developer documentation (README.md links to each page)
@@ -160,6 +162,7 @@ tests/
   test_hallmark_live.py # opt-in full-pipeline public-corpus tests (network + LLM)
   pdf_fixtures.py # not a test: preflight + compile + TEI capture, runnable by hand
   pdf_oracle.py   # matches extracted references to printed ones and scores the difference
+  test_studio_kit.py # the kit manifest and skill match the package version, CLI options and report fields
   *.py         # mocked unit/integration tests, plus the live ClickHouse / PDF tests (skipped when
                #   their service is missing); the pilot paper is the development oracle
 ```
